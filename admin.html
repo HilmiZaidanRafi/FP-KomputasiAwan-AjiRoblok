@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - DesignKu</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* JS akan mengatur halaman mana yang tampil (login atau admin) */
+        .page-content {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <div id="notification" class="fixed top-5 right-5 z-50 p-4 rounded-lg shadow-lg max-w-sm transition-transform translate-x-[150%] duration-300 ease-out">
+        <p id="notification-text"></p>
+    </div>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <div id="page-login-admin" class="page-content">
+            <div class="max-w-md mx-auto bg-white p-8 rounded-lg shadow-sm border border-gray-200 mt-10">
+                <h2 class="text-3xl font-bold text-center mb-8">Login Dashboard Admin</h2>
+                <form id="login-admin-form" class="space-y-6">
+                    <div>
+                        <label for="admin-username" class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                        <input type="text" id="admin-username" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                    </div>
+                    <div>
+                        <label for="admin-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <input type="password" id="admin-password" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full bg-gray-800 text-white font-semibold py-3 px-5 rounded-lg hover:bg-gray-900 transition duration-300">
+                            Login
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <a href="index.html" class="text-sm text-blue-600 hover:underline">&larr; Kembali ke Situs Utama</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="page-admin" class="page-content">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
+                <h2 class="text-3xl font-bold mb-4 sm:mb-0">Dashboard Admin Pesanan</h2>
+                <div class="flex space-x-2">
+                    <button id="admin-refresh-button" class="bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-300">
+                        <i data-lucide="refresh-cw" class="h-5 w-5 inline-block mr-1"></i> Refresh
+                    </button>
+                    <button id="export-orders-button" class="bg-green-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-green-700 transition duration-300">
+                        <i data-lucide="download" class="h-5 w-5 inline-block mr-1"></i> Export CSV
+                    </button>
+                    <button id="admin-logout-button" class="bg-red-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-700 transition duration-300">
+                        <i data-lucide="log-out" class="h-5 w-5 inline-block mr-1"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-4 shadow-sm border border-gray-200 rounded-lg mb-6">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="flex-grow">
+                        <label for="search-input" class="sr-only">Cari Pesanan</label>
+                        <div class="relative">
+                            <i data-lucide="search" class="h-5 w-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" id="search-input" placeholder="Cari Nama atau ID Pesanan..." class="w-full p-3 pl-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="status-filter" class="sr-only">Filter Status</label>
+                        <select id="status-filter" class="w-full md:w-48 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <option value="all">Semua Status</option>
+                            </select>
+                    </div>
+
+                    <div>
+                        <label for="sort-by" class="sr-only">Urutkan</label>
+                        <select id="sort-by" class="w-full md:w-40 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <option value="latest">Terbaru</option>
+                            <option value="oldest">Terlama</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white shadow-sm border border-gray-200 rounded-lg overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table id="orders-table" class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">ID Pesanan</th>
+                                <th class="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Nama</th>
+                                <th class="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">No. WhatsApp</th>
+                                <th class="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Jasa</th>
+                                <th class="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Desainer</th>
+                                <th class="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Status Terakhir</th>
+                                <th class="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Ulasan/Review</th>
+                                <th class="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Detail Pesanan</th>
+                                <th class="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table-body" class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td colspan="9" class="py-6 px-4 text-center text-gray-500">
+                                    <i data-lucide="loader-2" class="h-8 w-8 animate-spin mx-auto mb-2"></i>
+                                    Memuat data pesanan...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div id="admin-status-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
+        <div class="bg-white p-8 rounded-lg shadow-2xl max-w-lg w-full m-4">
+            <h2 class="text-2xl font-bold mb-6">Update Status Pesanan</h2>
+            <form id="admin-status-form">
+                <input type="hidden" id="admin-status-order-id">
+                <div class="mb-4">
+                    <p><strong>ID Pesanan:</strong> <span id="admin-status-order-id-display"></span></p>
+                    <p><strong>Nama:</strong> <span id="admin-status-order-name"></span></p>
+                </div>
+                <div class="mb-6">
+                    <label for="admin-new-status" class="block text-sm font-medium text-gray-700 mb-1">Status Baru</label>
+                    <select id="admin-new-status" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                        <option value="" disabled selected>-- Pilih status baru --</option>
+                        <option value="Desain Sedang Diproses">Desain Sedang Diproses</option>
+                        <option value="Desain Sedang Direview">Desain Sedang Direview</option>
+                        <option value="Desain Sedang Direvisi,Tunggu Hingga Waktu Yang Sudah Disepakati">Desain Sedang Direvisi,Tunggu Hingga Waktu Yang Sudah Disepakati</option>
+                        <option value="Desain Sudah Selesai,Silahkan Lakukan Pembayaran Untuk Mendapatkan File Asli">Desain Sudah Selesai,Silahkan Lakukan Pembayaran Untuk Mendapatkan File Asli</option>
+                        <option value="Pembayaran dan Desain Sudah Selesai,Ulasan Kamu Sangat Berarti Bagi Kami">Pembayaran dan Desain Sudah Selesai,Ulasan Kamu Sangat Berarti Bagi Kami</option>
+                    </select>
+                </div>
+                <div class="flex justify-end space-x-3">
+                    <button type="button" id="admin-status-cancel" class="bg-gray-300 text-gray-800 font-semibold py-2 px-5 rounded-lg hover:bg-gray-400 transition duration-300">
+                        Batal
+                    </button>
+                    <button type="submit" class="bg-blue-600 text-white font-semibold py-2 px-5 rounded-lg hover:bg-blue-700 transition duration-300">
+                        Update Status
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="admin-take-order-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
+        <div class="bg-white p-8 rounded-lg shadow-2xl max-w-lg w-full m-4">
+            <h2 class="text-2xl font-bold mb-6">Ambil Pesanan</h2>
+            <form id="admin-take-order-form" class="space-y-4">
+                <input type="hidden" id="admin-take-order-id">
+                
+                <div class="mb-4">
+                    <p><strong>ID Pesanan:</strong> <span id="admin-take-order-id-display"></span></p>
+                    <p><strong>Nama Pelanggan:</strong> <span id="admin-take-order-name"></span></p>
+                </div>
+
+                <div>
+                    <label for="admin-designer-name" class="block text-sm font-medium text-gray-700 mb-1">Nama Desainer</label>
+                    <input type="text" id="admin-designer-name" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Masukkan nama desainer yang mengambil" required>
+                </div>
+                
+                <div>
+                    <label for="admin-designer-phone" class="block text-sm font-medium text-gray-700 mb-1">Nomor WA Desainer (Format: 628...)</label>
+                    <input type="tel" id="admin-designer-phone" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Contoh: 6281234567890" pattern="^628[0-9]{8,13}$" required>
+                    <p class="text-xs text-gray-500 mt-1">Nomor ini akan diberikan ke pelanggan.</p>
+                </div>
+
+                <div class="flex justify-end space-x-3 pt-4">
+                    <button type="button" id="admin-take-order-cancel" class="bg-gray-300 text-gray-800 font-semibold py-2 px-5 rounded-lg hover:bg-gray-400 transition duration-300">
+                        Batal
+                    </button>
+                    <button type="submit" class="bg-green-600 text-white font-semibold py-2 px-5 rounded-lg hover:bg-green-700 transition duration-300">
+                        Ambil Pesanan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="admin-delete-confirm-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
+        <div class="bg-white p-8 rounded-lg shadow-2xl max-w-lg w-full m-4">
+            <h2 class="text-2xl font-bold mb-4">Hapus Pesanan</h2>
+            <input type="hidden" id="admin-delete-order-id">
+            <p class="text-gray-700 mb-6">Anda yakin ingin menghapus pesanan ini secara permanen? Tindakan ini tidak dapat dibatalkan.</p>
+            <div class="flex justify-end space-x-3">
+                <button type="button" id="admin-delete-cancel" class="bg-gray-300 text-gray-800 font-semibold py-2 px-5 rounded-lg hover:bg-gray-400 transition duration-300">
+                    Batal
+                </button>
+                <button type="button" id="admin-delete-confirm" class="bg-red-600 text-white font-semibold py-2 px-5 rounded-lg hover:bg-red-700 transition duration-300">
+                    Ya, Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="admin-detail-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
+        <div class="bg-white p-8 rounded-lg shadow-2xl max-w-lg w-full m-4 max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl font-bold mb-6">Detail Pesanan</h2>
+            
+            <div class="space-y-3">
+                <p><strong>ID Pesanan:</strong> <span id="admin-detail-id" class="font-mono"></span></p>
+                <p><strong>Nama Pelanggan:</strong> <span id="admin-detail-name"></span></p>
+                <p><strong>No. WhatsApp:</strong> <span id="admin-detail-phone"></span></p>
+                <p><strong>Jasa:</strong> <span id="admin-detail-service"></span></p>
+                
+                <div class="pt-2">
+                    <p class="font-semibold"><strong>Deskripsi Kebutuhan:</strong></p>
+                    <div class="mt-2 p-4 bg-gray-100 border border-gray-200 rounded-lg max-h-60 overflow-y-auto">
+                        <pre id="admin-detail-description" class="text-gray-700 preserve-whitespace"></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end mt-6">
+                <button type="button" id="admin-detail-close" class="bg-gray-300 text-gray-800 font-semibold py-2 px-5 rounded-lg hover:bg-gray-400 transition duration-300">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="admin-review-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
+        <div class="bg-white p-8 rounded-lg shadow-2xl max-w-lg w-full m-4 max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl font-bold mb-6">Detail Ulasan Pelanggan</h2>
+            
+            <div class="space-y-3">
+                <p><strong>ID Pesanan:</strong> <span id="admin-review-order-id" class="font-mono"></span></p>
+                <p><strong>Nama Pelanggan:</strong> <span id="admin-review-name"></span></p>
+                
+                <div class="pt-2">
+                    <p class="font-semibold"><strong>Ulasan:</strong></p>
+                    <div class="mt-2 p-4 bg-gray-100 border border-gray-200 rounded-lg max-h-60 overflow-y-auto">
+                        <pre id="admin-review-text" class="text-gray-700 preserve-whitespace"></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end mt-6">
+                <button type="button" id="admin-review-close" class="bg-gray-300 text-gray-800 font-semibold py-2 px-5 rounded-lg hover:bg-gray-400 transition duration-300">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>

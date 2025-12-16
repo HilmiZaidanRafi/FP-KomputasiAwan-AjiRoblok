@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DesignKu - Jasa Desain Profesional</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Mengatur halaman default yang tampil */
+        .page-content {
+            display: none;
+        }
+        #page-landing {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <div id="notification" class="fixed top-5 right-5 z-50 p-4 rounded-lg shadow-lg max-w-sm transition-transform translate-x-[150%] duration-300 ease-out">
+        <p id="notification-text"></p>
+    </div>
+
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="nav-link text-2xl font-bold text-blue-600" data-page="page-landing">
+                        DesignKu
+                    </a>
+                </div>
+                
+                <div id="desktop-nav-links" class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                    <a href="#" class="nav-link inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700" data-page="page-landing">Beranda</a>
+                    <a href="#" class="nav-link inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700" data-page="page-order">Pesan Jasa</a>
+                    <a href="#" class="nav-link inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700" data-page="page-track">Lacak Pesanan</a>
+                </div>
+                
+                <div class="hidden sm:ml-6 sm:flex sm:items-center">
+                    <a href="admin.html" target="_blank" class="p-2 rounded-full text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" title="Admin Login">
+                        <i data-lucide="user-cog" class="h-6 w-6"></i>
+                    </a>
+                </div>
+
+                <div id="mobile-menu-toggle" class="-mr-2 flex items-center sm:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Buka menu utama</span>
+                        <i id="mobile-menu-icon-open" data-lucide="menu" class="block h-6 w-6"></i>
+                        <i id="mobile-menu-icon-close" data-lucide="x" class="hidden h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="sm:hidden hidden" id="mobile-menu">
+            <div class="pt-2 pb-3 space-y-1">
+                <a href="#" class="nav-link block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-800" data-page="page-landing">Beranda</a>
+                <a href="#" class="nav-link block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-800" data-page="page-order">Pesan Jasa</a>
+                <a href="#" class="nav-link block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-800" data-page="page-track">Lacak Pesanan</a>
+                <a href="admin.html" target="_blank" class="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-800">Login Admin</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <div id="page-landing" class="page-content space-y-12">
+            <section class="bg-white p-8 rounded-lg shadow-sm text-center">
+                <h1 class="text-4xl font-bold text-gray-900 mb-4">Wujudkan Ide Desain Anda Bersama Kami</h1>
+                <p class="text-xl text-gray-600 mb-8">Jasa desain logo, banner, dan sosial media profesional dengan harga terjangkau.</p>
+                <button class="nav-link bg-blue-600 text-white font-semibold py-3 px-8 rounded-lg hover:bg-blue-700 transition duration-300" data-page="page-order">
+                    Pesan Sekarang
+                </button>
+            </section>
+
+            <section>
+                <h2 class="text-3xl font-bold text-center mb-8">Layanan Kami</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <i data-lucide="palette" class="h-12 w-12 text-blue-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Desain Logo</h3>
+                        <p class="text-gray-600">Ciptakan identitas brand yang kuat dan mudah diingat dengan desain logo eksklusif dari kami.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <i data-lucide="figma" class="h-12 w-12 text-blue-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Desain UI/UX</h3>
+                        <p class="text-gray-600">Desain antarmuka yang intuitif dan pengalaman pengguna yang memuaskan untuk aplikasi web atau mobile Anda.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <i data-lucide="image" class="h-12 w-12 text-blue-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Desain Konten Sosmed</h3>
+                        <p class="text-gray-600">Tingkatkan engagement dengan desain feed, story, dan iklan yang menarik untuk media sosial Anda.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section>
+                <h2 class="text-3xl font-bold text-center mb-8">Daftar Harga</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 flex flex-col">
+                        <h3 class="text-xl font-semibold mb-2">Desain Logo</h3>
+                        <p class="text-3xl font-bold text-blue-600 mb-4">Rp 300k</p>
+                        <ul class="text-gray-600 space-y-2 mb-6 flex-grow">
+                            <li class="flex items-center"><i data-lucide="check" class="h-5 w-5 text-green-500 mr-2"></i>2-3 Opsi Konsep</li>
+                            <li class="flex items-center"><i data-lucide="check" class="h-5 w-5 text-green-500 mr-2"></i>Revisi 3x</li>
+                            <li class="flex items-center"><i data-lucide="check" class="h-5 w-5 text-green-500 mr-2"></i>File Master (AI, PNG)</li>
+                        </ul>
+                        <button class="nav-link w-full bg-blue-100 text-blue-700 font-semibold py-2 px-4 rounded-lg hover:bg-blue-200 transition duration-300" data-page="page-order">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 flex flex-col">
+                        <h3 class="text-xl font-semibold mb-2">Desain UI/UX</h3>
+                        <p class="text-3xl font-bold text-blue-600 mb-4">Rp 800k</p>
+                        <ul class="text-gray-600 space-y-2 mb-6 flex-grow">
+                            <li class="flex items-center"><i data-lucide="check" class="h-5 w-5 text-green-500 mr-2"></i>Per Halaman (Mobile/Web)</li>
+                            <li class="flex items-center"><i data-lucide="check" class="h-5 w-5 text-green-500 mr-2"></i>Prototype Interaktif (Figma)</li>
+                            <li class="flex items-center"><i data-lucide="check" class="h-5 w-5 text-green-500 mr-2"></i>Termasuk 1x Sesi Diskusi</li>
+                        </ul>
+                        <button class="nav-link w-full bg-blue-100 text-blue-700 font-semibold py-2 px-4 rounded-lg hover:bg-blue-200 transition duration-300" data-page="page-order">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 flex flex-col">
+                        <h3 class="text-xl font-semibold mb-2">Desain Konten Sosmed</h3>
+                        <p class="text-3xl font-bold text-blue-600 mb-4">Rp 500k</p>
+                        <ul class="text-gray-600 space-y-2 mb-6 flex-grow">
+                            <li class="flex items-center"><i data-lucide="check" class="h-5 w-5 text-green-500 mr-2"></i>Paket 6 Feed + 3 Story</li>
+                            <li class="flex items-center"><i data-lucide="check" class="h-5 w-5 text-green-500 mr-2"></i>Revisi Minor</li>
+                            <li class="flex items-center"><i data-lucide="check" class="h-5 w-5 text-green-500 mr-2"></i>File Konten (JPG, PNG)</li>
+                        </ul>
+                        <button class="nav-link w-full bg-blue-100 text-blue-700 font-semibold py-2 px-4 rounded-lg hover:bg-blue-200 transition duration-300" data-page="page-order">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 flex flex-col">
+                        <h3 class="text-xl font-semibold mb-2">Desain Banner/Spanduk</h3>
+                        <p class="text-3xl font-bold text-blue-600 mb-4">Rp 150k</p>
+                        <ul class="text-gray-600 space-y-2 mb-6 flex-grow">
+                            <li class="flex items-center"><i data-lucide="check" class="h-5 w-5 text-green-500 mr-2"></i>Banner Cetak / Digital</li>
+                            <li class="flex items-center"><i data-lucide="check" class="h-5 w-5 text-green-500 mr-2"></i>Revisi 2x</li>
+                            <li class="flex items-center"><i data-lucide="check" class="h-5 w-5 text-green-500 mr-2"></i>File Siap Cetak (PDF, JPG)</li>
+                        </ul>
+                        <button class="nav-link w-full bg-blue-100 text-blue-700 font-semibold py-2 px-4 rounded-lg hover:bg-blue-200 transition duration-300" data-page="page-order">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                    
+                </div>
+            </section>
+            <section>
+                <h2 class="text-3xl font-bold text-center mb-8">Apa Kata Mereka?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <p class="text-gray-600 italic mb-4">"Pelayanannya cepat dan hasilnya memuaskan! Desain logonya persis seperti yang saya bayangkan. Terima kasih DesignKu."</p>
+                        <p class="font-semibold text-gray-900">- M.Hilmi Zaidan Rafi-23.83.0971</p>
+                        <p class="text-sm text-gray-500">CEO,Maju Jaya</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <p class="text-gray-600 italic mb-4">"Desain konten sosmednya keren-keren, engagement kami jadi naik. Proses revisinya juga gampang dan sabar."</p>
+                        <p class="font-semibold text-gray-900">- Andika Hendrawan-23.83.0976</p>
+                        <p class="text-sm text-gray-500">Owner Kopi Senja</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <p class="text-gray-600 italic mb-4">"Pilihan terbaik untuk desain UI/UX. Aplikasinya jadi lebih user-friendly dan modern. Sangat direkomendasikan!"</p>
+                        <p class="font-semibold text-gray-900">- Nazhwa Maulana-23.83.0961</p>
+                        <p class="text-sm text-gray-500">Startup Founder</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <p class="text-gray-600 italic mb-4">"Konsep Kontennya Keren Bangett!,Langsung Viral!!"</p>
+                        <p class="font-semibold text-gray-900">- Yohanes Yusuf christolic-23.83.0989</p>
+                        <p class="text-sm text-gray-500">Owner Universitas UPN</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <p class="text-gray-600 italic mb-4">"Pilihan terbaik untuk desain Banner Pilpres"</p>
+                        <p class="font-semibold text-gray-900">- Samuel Daya Anugerah-23.83.0955</p>
+                        <p class="text-sm text-gray-500">Owner Amikom Surakarta</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="page-order" class="page-content">
+            <div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-sm border border-gray-200">
+                <h2 class="text-3xl font-bold text-center mb-8">Formulir Pemesanan Jasa</h2>
+                <form id="order-form" class="space-y-6">
+                    <div>
+                        <label for="order-name" class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
+                        <input type="text" id="order-name" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                    </div>
+                    <div>
+                        <label for="order-phone" class="block text-sm font-medium text-gray-700 mb-1">Nomor WhatsApp (Format: 628...)</label>
+                        <input type="tel" id="order-phone" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Contoh: 6281234567890" pattern="^628[0-9]{8,13}$" required>
+                        <p class="text-xs text-gray-500 mt-1">Gunakan format 628... agar desainer mudah menghubungi Anda.</p>
+                    </div>
+                    <div>
+                        <label for="order-service" class="block text-sm font-medium text-gray-700 mb-1">Pilih Jasa Desain</label>
+                        <select id="order-service" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                            <option value="Desain Logo">Desain Logo (Rp 300.000)</option>
+                            <option value="Desain UI/UX">Desain UI/UX (Rp 800.000)</option>
+                            <option value="Desain Konten Sosmed">Desain Konten Sosmed (Rp 500.000)</option>
+                            <option value="Desain Banner/Spanduk">Desain Banner/Spanduk (Rp 150.000)</option>
+                            <option value="Lainnya">Lainnya (Hubungi Admin)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="order-description" class="block text-sm font-medium text-gray-700 mb-1">Deskripsi Kebutuhan Desain</label>
+                        <textarea id="order-description" rows="5" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Jelaskan kebutuhan desain Anda sedetail mungkin..." required></textarea>
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-3 px-5 rounded-lg hover:bg-blue-700 transition duration-300">
+                            Kirim Pesanan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="page-track" class="page-content">
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-200">
+                    <h2 class="text-3xl font-bold text-center mb-8">Lacak Status Pesanan Anda</h2>
+                    <form id="track-order-form" class="flex items-center space-x-3">
+                        <input type="text" id="track-order-id" class="flex-grow w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Masukkan ID Pesanan Anda..." required>
+                        <button type="submit" class="bg-blue-600 text-white font-semibold py-3 px-5 rounded-lg hover:bg-blue-700 transition duration-300">
+                            <i data-lucide="search" class="h-5 w-5"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <div id="track-result-container" class="mt-8 bg-white p-8 rounded-lg shadow-sm border border-gray-200 hidden">
+                    <h3 class="text-2xl font-bold mb-6">Hasil Pelacakan</h3>
+                    
+                    <div class="mb-6 space-y-2">
+                        <p class="text-gray-700"><strong>ID Pesanan:</strong> <span id="track-result-id"></span></p>
+                        <p class="text-gray-700"><strong>Nama:</strong> <span id="track-result-name"></span></p>
+                        <p class="text-gray-700"><strong>Jasa:</strong> <span id="track-result-service"></span></p>
+                    </div>
+
+                    <div id="payment-bank-section" class="mb-6 p-6 bg-yellow-50 border-l-4 border-yellow-500 rounded-lg shadow-md hidden">
+                        <h3 class="text-xl font-bold text-yellow-800 mb-4 flex items-center">
+                            <i data-lucide="wallet" class="h-6 w-6 mr-2"></i> Detail Pembayaran (Transfer Bank)
+                        </h3>
+                        <p class="text-gray-700 mb-5">Silakan transfer sejumlah **<span id="payment-total-amount" class="font-bold text-red-600"></span>** ke salah satu rekening di bawah ini:</p>
+
+                        <div id="bank-list-container" class="space-y-4 mb-6">
+                            </div>
+
+                        <button id="confirm-payment-button" class="w-full bg-green-600 text-white font-semibold py-3 rounded-lg hover:bg-green-700 transition duration-300 shadow-lg">
+                            <i data-lucide="send" class="h-5 w-5 inline-block mr-2"></i> Konfirmasi Pembayaran via WhatsApp
+                        </button>
+                    </div>
+                    
+                    <div id="track-designer-info" class="mb-6 p-4 bg-gray-100 rounded-lg border border-gray-200 hidden">
+                        <p class="text-gray-700 mb-3">Pesanan Anda sedang dikerjakan oleh:</p>
+                        <p class="text-lg font-semibold text-gray-900" id="track-designer-name"></p>
+                        <a id="track-designer-wa-link" href="#" target="_blank" class="mt-3 inline-flex items-center bg-green-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-green-600 transition duration-300">
+                            <i data-lucide="message-circle" class="h-5 w-5 mr-2"></i> Hubungi Desainer via WA
+                        </a>
+                    </div>
+
+                    <h4 class="text-xl font-semibold mb-4">Status Terakhir:</h4>
+                    <div id="track-latest-status" class="mb-6 p-4 bg-blue-100 border border-blue-200 rounded-lg">
+                        </div>
+
+                    <h4 class="text-xl font-semibold mb-4">Riwayat Status:</h4>
+                    <ol id="track-status-history" class="relative border-l border-gray-200 space-y-4">
+                        </ol>
+                    
+                    <div id="track-review-container" class="mt-8 p-6 bg-green-50 border border-green-200 rounded-lg hidden">
+                        <h4 class="text-xl font-bold text-green-700 mb-4">Berikan Ulasan Anda!</h4>
+                        <p class="text-gray-700 mb-4">Terima kasih telah menggunakan jasa kami. Kami tunggu ulasan Anda untuk meningkatkan layanan kami.</p>
+                        <form id="review-form">
+                            <input type="hidden" id="review-order-id">
+                            <textarea id="review-text" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none mb-4" placeholder="Tulis ulasan Anda di sini..." required></textarea>
+                            <button type="submit" class="w-full bg-green-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-green-700 transition duration-300">
+                                Kirim Ulasan
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div id="track-existing-review" class="mt-8 p-6 bg-green-50 border border-green-200 rounded-lg hidden">
+                        <h4 class="text-xl font-bold text-green-700 mb-4">Ulasan Anda:</h4>
+                        <p id="existing-review-text" class="text-gray-700 italic mb-2"></p>
+                        <p class="text-sm text-gray-500">Terima kasih atas ulasannya.</p>
+                    </div>
+
+                </div>
+                
+                <div id="track-not-found" class="mt-8 p-8 rounded-lg shadow-sm border border-gray-200 text-center hidden">
+                    <i data-lucide="file-x" class="h-12 w-12 text-red-500 mx-auto mb-4"></i>
+                    <h3 class="text-xl font-semibold text-red-700">Pesanan Tidak Ditemukan</h3>
+                    <p class="text-gray-600 mt-2">ID Pesanan yang Anda masukkan salah atau tidak terdaftar.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-12 py-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500">
+            <p>&copy; 2025 DesignKu. Semua Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <div id="order-success-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
+        <div class="bg-white p-8 rounded-lg shadow-2xl max-w-md w-full m-4 text-center">
+            <i data-lucide="check-circle" class="h-12 w-12 text-green-500 mx-auto mb-4"></i>
+            <h2 class="text-2xl font-bold mb-4">Pesanan Berhasil Dibuat!</h2>
+            <p class="text-gray-700 mb-4">Silakan catat ID Pesanan Anda untuk melacak status:</p>
+            <p id="order-success-id" class="text-2xl font-mono font-bold text-blue-600 mb-6 p-3 bg-gray-100 rounded-lg inline-block"></p>
+            <button id="order-success-close" class="w-full bg-blue-600 text-white font-semibold py-3 px-5 rounded-lg hover:bg-blue-700 transition duration-300">
+                Lacak Sekarang
+            </button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            // Event listener untuk navigasi
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.dataset.page;
+                    if (pageId) {
+                        showPage(pageId);
+                    }
+                });
+            });
+
+            // Event listener untuk toggle menu mobile
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            mobileMenuButton.addEventListener('click', () => {
+                const menu = document.getElementById('mobile-menu');
+                const iconOpen = document.getElementById('mobile-menu-icon-open');
+                const iconClose = document.getElementById('mobile-menu-icon-close');
+
+                menu.classList.toggle('hidden');
+                iconOpen.classList.toggle('hidden');
+                iconClose.classList.toggle('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
